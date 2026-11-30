@@ -27,6 +27,12 @@ class SagePagination < SageComponent
     (composed_page_count(collection) || fragment_page_count(collection)).html_safe
   end
 
+  # The prefix and suffix belong to the fragment sentence. A composed one already
+  # carries all of its own words.
+  def fragment_page_count?(collection)
+    composed_page_count(collection).nil?
+  end
+
   def pagination_text(text)
     %(<span class="sage-pagination__page-text">#{ERB::Util.html_escape(text)}</span>).html_safe
   end

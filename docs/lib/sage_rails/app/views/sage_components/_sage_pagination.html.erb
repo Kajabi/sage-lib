@@ -10,10 +10,11 @@
   <%= component.generated_html_attributes.html_safe %>
 >
   <% unless component.hide_counter %>
+    <% fragments = component.fragment_page_count?(component.items) %>
     <span class="sage-pagination__count <%= "sage-pagination__count--solo" if component.items.total_pages == 1 %>">
-      <% if component.page_count_prefix %><span class="sage-pagination__count-prefix"><%= component.page_count_prefix %></span><% end %>
+      <% if fragments && component.page_count_prefix %><span class="sage-pagination__count-prefix"><%= component.page_count_prefix %></span><% end %>
       <%= component.page_count component.items %>
-      <% if component.page_count_suffix %><span class="sage-pagination__count-suffix"><%= component.page_count_suffix %></span><% end %>
+      <% if fragments && component.page_count_suffix %><span class="sage-pagination__count-suffix"><%= component.page_count_suffix %></span><% end %>
     </span>
   <% end %>
 
