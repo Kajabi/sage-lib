@@ -45,26 +45,25 @@ class SagePagination < SageComponent
     total = collection.total_count
     last = collection.last_page? ? total : collection.offset_value + collection.limit_value
 
-    # Each placeholder interpolates to itself, leaving the locale's own text to be
-    # escaped before any markup goes in.
-    template = I18n.t(
-      "#{count_key}.#{collection.total_pages < 2 ? "single_page" : "multi_page"}",
-      count: total,
-      first: "%{first}",
-      last: "%{last}",
-      total: "%{total}",
-      collection: "%{collection}",
-      default: nil
-    )
-    return if template.nil?
-
-    I18n.interpolate(
-      ERB::Util.html_escape(template).to_str,
+    values = {
       first: emphasized(collection.offset_value + 1),
       last: emphasized(last),
       total: emphasized(total),
       collection: ERB::Util.html_escape(collection_name)
+    }
+
+    # Interpolates tokens rather than the values, so the locale's own text can be
+    # escaped before any markup goes in.
+    tokens = values.to_h { |name, _| [name, "\u0000#{name}\u0000"] }
+    sentence = I18n.t(
+      "#{count_key}.#{collection.total_pages < 2 ? "single_page" : "multi_page"}",
+      count: total,
+      default: nil,
+      **tokens
     )
+    return if sentence.blank?
+
+    ERB::Util.html_escape(sentence).to_str.gsub(/\u0000(\w+)\u0000/) { values[$1.to_sym] }
   end
 
   def fragment_page_count(collection)
