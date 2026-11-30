@@ -5,6 +5,12 @@
   <td><%= md('`nil`') %></td>
 </tr>
 <tr>
+  <td><%= md('`count_key`') %></td>
+  <td><%= md('An i18n key for the whole counter sentence. Holds `single_page` and `multi_page`, each with the plural forms `count` selects between (`one`, `other`). Both may interpolate `%{first}`, `%{last}` and `%{total}`, which arrive wrapped in `<strong>`, and `%{collection}`, which is `collection_name`. The sentence is plain text: any markup in it is escaped. While it resolves, `page_count_prefix` and `page_count_suffix` are not rendered; when it does not, the counter falls back to them and `collection_name`.') %></td>
+  <td><%= md('String') %></td>
+  <td><%= md('`nil`') %></td>
+</tr>
+<tr>
   <td><%= md('current') %></td>
   <td><%= md('Pagination uses a `--current` modifier to visually indicate which page is currently being viewed.') %></td>
   <td><%= md('String') %></td>

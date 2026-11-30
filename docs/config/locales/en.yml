@@ -31,3 +31,12 @@
 
 en:
   hello: "Hello world"
+  examples:
+    pagination:
+      count:
+        single_page:
+          one: "Displaying %{total} Record"
+          other: "Displaying %{total} Records"
+        multi_page:
+          one: "Displaying %{first} - %{last} of %{total} Record"
+          other: "Displaying %{first} - %{last} of %{total} Records"
