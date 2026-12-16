@@ -413,7 +413,7 @@ $noto-devanagari-font-family-name: "Noto Sans Devanagari";
   font-family: "#{$inter-font-family-name}";
   font-style: normal;
   font-weight: 600;
-  src: local("#{$inter-file-name}-Thin"),
+  src: local("#{$inter-file-name}-SemiBold"),
     url("#{$sage-inter-font-path}/#{$inter-file-name}-SemiBold.woff2?v=#{$body-font-version}") format("woff2");
 }
 
@@ -422,7 +422,7 @@ $noto-devanagari-font-family-name: "Noto Sans Devanagari";
   font-family: "#{$inter-font-family-name}";
   font-style: italic;
   font-weight: 600;
-  src: local("#{$inter-file-name}-Thin"),
+  src: local("#{$inter-file-name}-SemiBoldItalic"),
     url("#{$sage-inter-font-path}/#{$inter-file-name}-SemiBoldItalic.woff2?v=#{$body-font-version}") format("woff2");
 }
 
@@ -432,7 +432,7 @@ $noto-devanagari-font-family-name: "Noto Sans Devanagari";
   font-family: "#{$inter-font-family-name}";
   font-style: normal;
   font-weight: 700;
-  src: local("#{$inter-file-name}-SemiBold"),
+  src: local("#{$inter-file-name}-Bold"),
     url("#{$sage-inter-font-path}/#{$inter-file-name}-Bold.woff2?v=#{$body-font-version}") format("woff2");
 }
 
