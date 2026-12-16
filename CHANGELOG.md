@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [6.3.6](https://github.com/Kajabi/sage-lib/compare/v6.3.5...v6.3.6) (2026-12-16)
+
+
+### Bug Fixes
+
+* **fonts:** match Inter local() names to their weights ([d7ed9a7](https://github.com/Kajabi/sage-lib/commit/d7ed9a7c5f6afa5c4e87b7bc274e2642c7559d4f)), closes [#2038](https://github.com/Kajabi/sage-lib/issues/2038)
+
+
+
+
+
 ## [6.3.5](https://github.com/Kajabi/sage-lib/compare/v6.3.4...v6.3.5) (2026-10-29)
 
 
